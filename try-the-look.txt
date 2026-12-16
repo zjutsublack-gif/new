@@ -1,0 +1,332 @@
+<!-- TRY THE LOOK — Elementor HTML widget
+     Paste this complete file into one Elementor HTML widget.
+     Keep yora-movingslider on the wrapper and yora-product-carousel on the preceding section.
+-->
+<style>
+.tl-elementor,.tl-elementor *,.tl-elementor *::before,.tl-elementor *::after{box-sizing:border-box}
+.tl-elementor{--tl-ink:#151413;--tl-muted:#66625c;--tl-line:#c8c8c8;--tl-accent:#0e0e0e;--tl-stage:#fff;--tl-panel:#fff;width:100%;color:var(--tl-ink);background:var(--tl-panel);font-family:Arial,Helvetica,sans-serif!important;-webkit-font-smoothing:antialiased}
+.tl-elementor button,.tl-elementor a{font:inherit;color:inherit}.tl-elementor button{cursor:pointer}.tl-elementor a{text-decoration:none}
+.tl-runway{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:760px;height:min(100svh,1030px);background:var(--tl-panel);overflow:hidden}
+.tl-left{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--tl-stage);overflow:hidden}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;padding:44px 56px 0;position:relative;z-index:5}
+.tl-title{margin:0;font-size:46px;line-height:1;letter-spacing:-.03em;font-weight:700!important;font-family:Arial,Helvetica,sans-serif!important}.tl-sub{margin:12px 0 0;color:var(--tl-muted);font-size:12px;line-height:1.5;font-family:Arial,Helvetica,sans-serif!important}
+.tl-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none}
+.tl-floor{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to top,rgba(21,20,19,.07),rgba(21,20,19,.02) 55%,transparent);pointer-events:none}
+.tl-spot{position:absolute;left:50%;bottom:-17%;width:min(70%,680px);aspect-ratio:2.4;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.82),rgba(255,255,255,.22) 55%,transparent);pointer-events:none}
+.tl-model{position:absolute;left:50%;bottom:34px;width:min(55%,420px);height:86%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;transition:opacity .55s ease,transform .8s cubic-bezier(.16,1,.3,1),filter .8s ease}
+.tl-model.is-changing{opacity:0;transform:translateX(-50%) translateY(20px) scale(.97);filter:blur(8px)}
+.tl-model img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;pointer-events:none}
+.tl-shadow{position:absolute;bottom:-4px;left:50%;width:145%;height:8%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,16,12,.28),rgba(20,16,12,.05) 65%,transparent);filter:blur(2px);pointer-events:none}
+.tl-pins{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease}.tl-stage.is-ready .tl-pins{opacity:1}
+.tl-pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;pointer-events:auto;display:grid;place-items:center}
+.tl-pin-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.88);font-size:11px;font-weight:600;box-shadow:0 4px 14px -4px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,1.6,.4,1),background .25s,color .25s;position:relative}
+.tl-pin-dot:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,255,255,.8);border-radius:50%;animation:tl-ring 2.6s cubic-bezier(.2,.6,.3,1) infinite}
+.tl-pin:hover .tl-pin-dot,.tl-pin.is-hot .tl-pin-dot{transform:scale(1.3);background:var(--tl-accent);color:#fff}
+.tl-pin:after{content:attr(data-tip);position:absolute;left:calc(100% - 6px);top:50%;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.9);white-space:nowrap;font-size:11px;box-shadow:0 10px 26px -12px rgba(0,0,0,.4);opacity:0;transform:translate(-8px,-50%);transition:opacity .25s,transform .45s;pointer-events:none}
+.tl-pin:hover:after,.tl-pin.is-hot:after{opacity:1;transform:translate(0,-50%)}
+.tl-model{cursor:pointer}.tl-pins{opacity:0!important;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}.tl-stage.is-model-open .tl-pins{opacity:1!important;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.tl-controls{display:flex;align-items:center;gap:20px;padding:6px 44px 30px;position:relative;z-index:5}
+.tl-icon{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0}.tl-icon:hover{opacity:.65}.tl-icon svg{width:26px;height:14px}
+.tl-ticks{display:flex;gap:6px;flex:1;min-width:0}.tl-tick{flex:1 1 0;min-width:14px;height:44px;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:center;gap:9px;color:var(--tl-muted);text-align:left;transition:flex-basis .7s cubic-bezier(.2,1.25,.3,1),color .2s}.tl-tick.is-on{flex:0 0 190px;color:var(--tl-ink)}
+.tl-tick-bar{height:2px;background:rgba(21,20,19,.14);position:relative;overflow:hidden}.tl-tick-bar:after{content:"";position:absolute;inset:0;background:var(--tl-ink);transform:scaleX(0);transform-origin:0}.tl-tick.is-on .tl-tick-bar:after{background:var(--tl-accent);transform:scaleX(1)}.tl-tick-label{font-size:10px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl-tick-name{display:none}.tl-tick.is-on .tl-tick-name{display:inline}
+.tl-panel{border-left:1px solid var(--tl-line);min-width:0;background:var(--tl-panel);display:flex;flex-direction:column}.tl-panel-head{display:flex;justify-content:space-between;align-items:baseline;padding:44px 32px 18px}.tl-panel-title{margin:0;font-size:18px;font-weight:400}.tl-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--tl-muted)}
+.tl-list{list-style:none;margin:0;padding:6px 32px 20px;display:flex;flex-direction:column;overflow:auto;flex:1}.tl-item{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) 44px;column-gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--tl-line)}.tl-item:last-child{border-bottom:1px solid var(--tl-line)}
+.tl-media{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#f4f4f4}.tl-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.tl-item:hover .tl-media img{transform:scale(1.07)}.tl-num{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9);font-size:10px;display:grid;place-items:center}.tl-info{display:flex;flex-direction:column;gap:5px;min-width:0}.tl-name{font-size:13px;font-weight:500}.tl-price{font-size:12px}.tl-add{width:44px;height:44px;border:0;background:none;font-size:25px;font-weight:300;transition:transform .35s}.tl-add:hover{transform:rotate(90deg) scale(1.12)}.tl-add.is-added{color:#4b684e;transform:none}.tl-empty{padding:30px 0;color:var(--tl-muted);font-size:12px}
+@keyframes tl-ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@media(max-width:1099px) and (min-width:750px){.tl-runway{grid-template-columns:minmax(0,1fr) 330px}.tl-head{padding-left:32px;padding-right:32px}.tl-controls{padding-left:22px;padding-right:22px}.tl-tick.is-on{flex-basis:130px}}
+@media(max-width:749px){.tl-runway{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}.tl-left{min-height:650px}.tl-head{padding:30px 20px 0}.tl-title{font-size:24px}.tl-sub{font-size:12px}.tl-model{width:min(82%,360px);height:76%;bottom:34px}.tl-controls{padding:0 8px 34px;gap:2px}.tl-ticks{gap:4px;padding:0 6px}.tl-tick,.tl-tick.is-on{flex:1 1 0;min-width:0}.tl-tick-label{display:none}.tl-panel{border-left:0;border-radius:20px 20px 0 0;margin-top:-20px;position:relative;z-index:2}.tl-panel-head{padding:14px 20px 6px}.tl-list{flex-direction:row;padding:10px 20px 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:16px}.tl-item,.tl-item:last-child{flex:0 0 calc(100% - 64px);grid-template-columns:62px minmax(0,1fr) 44px;padding:6px 16px 6px 0;border:0;border-right:1px solid var(--tl-line);scroll-snap-align:start}.tl-media{width:62px}.tl-name{font-size:12px}.tl-add{font-size:23px}}
+.tl-ambient{position:absolute;inset:0;pointer-events:none}.tl-ambient-item{position:absolute;left:0;bottom:0;width:calc(var(--tl-model-h,560px) * .5625);height:var(--tl-model-h,560px);opacity:0;filter:blur(0);transform-origin:50% 100%}.tl-ambient-item img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}.tl-ambient-item .tl-shadow{position:absolute;bottom:0;left:58%;width:150%;height:9%;max-height:46px;min-height:14px;transform:translate(-50%,50%);background:radial-gradient(closest-side,rgba(20,16,12,.30),rgba(20,16,12,.14) 45%,rgba(20,16,12,.04) 75%,transparent);filter:blur(2px);pointer-events:none}
+.tl-bundle{border-top:1px solid var(--tl-line);padding:20px 32px 30px;display:flex;flex-direction:column;gap:16px}.tl-bundle-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.tl-bundle-copy{display:flex;flex-direction:column;gap:4px}.tl-bundle-title{font-size:13px;font-weight:500}.tl-bundle-note{font-size:11px;color:var(--tl-muted)}.tl-bundle-price{display:flex;gap:10px;align-items:baseline;white-space:nowrap}.tl-bundle-price s{font-size:11px;color:var(--tl-muted)}.tl-bundle-price strong{font-size:16px;font-weight:500}.tl-bundle-cta{min-height:56px;border:0;background:#151413;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;gap:12px}.tl-bundle-cta span{transition:transform .4s}.tl-bundle-cta:hover span{transform:translateX(4px)}
+.tl-ambient-item.is-center{opacity:0}
+.tl-elementor button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;min-height:0!important;min-width:0!important;padding-block:0}
+.tl-elementor .tl-icon,.tl-elementor .tl-tick,.tl-elementor .tl-add,.tl-elementor .tl-pin{background:transparent!important}
+.tl-elementor .tl-bundle-cta{background:#151413!important;color:#fff!important;border:0!important;border-radius:0!important;min-height:56px!important;padding:0 18px!important}
+.tl-elementor{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;display:none}.tl-elementor.tl-enabled{display:block}
+.tl-elementor .tl-runway{width:100%!important;max-width:none!important;margin:0!important}
+.tl-stage{perspective:none}
+.tl-model{width:calc(var(--tl-model-h,560px) * .5625);height:var(--tl-model-h,560px);transform:translateX(-50%) translateZ(0) scale(1.08)!important;transform-origin:50% 100%;transition:opacity .8s cubic-bezier(.16,1,.3,1),filter .8s ease!important}
+.tl-model.is-changing{opacity:0;transform:translateX(-50%) translateZ(0) scale(1.08)!important;filter:none}
+.tl-model img{position:relative;z-index:1}
+.tl-model .tl-morph-old{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;animation:tl-morph-out .9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes tl-morph-out{0%{opacity:1;filter:none;transform:scale(1)}100%{opacity:0;filter:blur(14px);transform:scale(.96,.97)}}
+.tl-ambient-item{transition:none}
+.tl-elementor:not(.tl-running) .tl-pin-dot:after{animation-play-state:paused}
+@media(max-width:749px){.tl-stage{perspective:none}.tl-ambient-item{bottom:34px}.tl-model{bottom:34px}}
+@media(max-width:220px){.tl-left{min-height:610px}.tl-head{padding-left:12px;padding-right:12px}.tl-title{font-size:21px;font-weight:700!important}.tl-sub{font-size:10px}.tl-controls{padding-left:3px;padding-right:3px;padding-bottom:24px}.tl-icon{width:28px}.tl-ticks{gap:2px;padding:0 2px}}
+@media(min-width:750px){.tl-runway{grid-template-columns:minmax(0,1fr) 380px;min-height:670px;height:100svh}.tl-model{width:min(30%,350px);height:74%;bottom:34px;z-index:3}.tl-stage{min-height:0}.tl-head{padding-top:44px}.tl-ambient{z-index:1}.tl-pins{z-index:4}.tl-panel{z-index:6}}
+.tl-model{display:none!important}
+/* Elementor container scope: the slider only activates inside .yora-movingslider. */
+.yora-movingslider{position:relative;z-index:0;margin-top:0;isolation:isolate}
+.yora-movingslider .tl-elementor{position:relative;z-index:0}
+@media(max-width:749px){
+  .yora-movingslider{margin-top:0!important;padding-top:0!important}
+  .yora-movingslider .tl-elementor{margin-top:0!important}
+  .yora-movingslider .tl-head{padding-bottom:34px!important}
+  .yora-movingslider .tl-ambient-item{bottom:0!important}
+}
+</style>
+
+<div class="tl-elementor" data-tl-section>
+  <section class="tl-runway" aria-label="Try the Look">
+    <div class="tl-left">
+      <header class="tl-head"><div><h2 class="tl-title">Try the Look.</h2><p class="tl-sub">Six looks, styled head to toe. Tap a pin to see the piece.</p></div></header>
+      <div class="tl-stage" data-tl-stage tabindex="0" role="region" aria-label="Try the Look carousel">
+        <div class="tl-floor"></div><div class="tl-spot"></div>
+        <div class="tl-ambient" data-tl-ambient aria-hidden="true"></div>
+        <div class="tl-pins" data-tl-pins></div>
+      </div>
+      <nav class="tl-controls" aria-label="Look controls"><button class="tl-icon" type="button" data-tl-prev aria-label="Previous look"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 7H1M7 1L1 7l6 6"/></svg></button><div class="tl-ticks" data-tl-ticks></div><button class="tl-icon" type="button" data-tl-next aria-label="Next look"><svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h24M19 1l6 6-6 6"/></svg></button></nav>
+    </div>
+    <aside class="tl-panel" aria-label="In this look"><div class="tl-panel-head"><h3 class="tl-panel-title">In this look</h3><span class="tl-label" data-tl-count>3 pieces</span></div><ul class="tl-list" data-tl-list></ul><div class="tl-bundle"><div class="tl-bundle-row"><div class="tl-bundle-copy"><span class="tl-bundle-title">Complete the look</span><span class="tl-bundle-note">Bundle all 3 and save 10%</span></div><div class="tl-bundle-price"><s>$547.00</s><strong>$492.30</strong></div></div><button class="tl-bundle-cta" type="button">Add full look to bag <span>→</span></button></div></aside>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+var script = document.currentScript;
+var local = script && script.previousElementSibling;
+var selector = '.yora-movingslider [data-tl-section],.yora-movingslider[data-tl-section]';
+var roots = local && local.matches(selector) ? [local] : document.querySelectorAll(selector);
+roots.forEach(function(root){
+  if(root.hasAttribute('data-tl-bound')) return;
+  root.setAttribute('data-tl-bound','');
+  root.classList.add('tl-enabled');
+  var unlocked=false, visible=false, started=false, running=false;
+  var gate, view, resize;
+  function sync(){
+    var active = unlocked && visible && !document.hidden;
+    if(active===running) return;
+    running=active;
+    root.classList.toggle('tl-running',active);
+    if(!active){
+      clearTimeout(timer);
+      cancelAnimationFrame(ringRAF);
+      ringRAF=0;
+      dragging=false;
+      stage.classList.remove('is-dragging');
+      return;
+    }
+    if(!started){
+      started=true;
+      renderPins(); renderList(); renderTicks();
+      if(window.ResizeObserver){
+        resize=new ResizeObserver(measure);
+        resize.observe(stage);
+      }else window.addEventListener('resize',measure);
+    }
+    measure();
+    if(ringPos!==ringTarget) animate();
+    schedule();
+  }
+  function unlock(){
+    if(unlocked || document.hidden) return;
+    unlocked=true;
+    if(gate) gate.disconnect();
+    // Reuse this exact image in the rotating ring.
+    buildRing();
+    loadImage(0);
+    sync();
+  }
+  function onscreen(el){
+    var r=el.getBoundingClientRect();
+    return r.width>0 && r.height>0 && r.top<innerHeight && r.bottom>0 && r.left<innerWidth && r.right>0;
+  }
+  function check(){
+    visible=onscreen(root);
+    if(!unlocked && (visible || triggers.some(onscreen))) unlock();
+    sync();
+  }
+  var triggers=[];
+  function observe(){
+    triggers=Array.from(document.querySelectorAll('.yora-product-carousel')).filter(function(el){
+      return el.compareDocumentPosition(root) & Node.DOCUMENT_POSITION_FOLLOWING;
+    });
+    document.addEventListener('visibilitychange',check);
+    if(!window.IntersectionObserver){
+      window.addEventListener('scroll',check,{passive:true});
+      window.addEventListener('resize',check);
+      check(); return;
+    }
+    gate=new IntersectionObserver(function(entries){
+      if(entries.some(function(e){return e.isIntersecting && onscreen(e.target)})) unlock();
+    });
+    triggers.forEach(function(el){gate.observe(el)});
+    // Direct links and skipped or missing triggers still work at the widget.
+    view=new IntersectionObserver(check);
+    view.observe(root);
+  }
+// Paste complete image URLs in the data below. No month/year folder is assumed.
+var base = 'https://yoraclothing.com';
+
+var looks = [
+    {
+        name: 'The City Edit',
+        image: 'https://yoraclothing.com/wp-content/uploads/2026/12/first-look-model.webp',
+        pins: [
+            ['Air Jordan 12 Retro',47,27],
+            ['Reign T-Shirt',48,58],
+            ['Sweatshirt',45,86]
+        ],
+        items: [
+            ['Air Jordan 12 Retro','$149.00','https://yoraclothing.com/wp-content/uploads/2026/11/Air-Jordan-12-Retro.webp','/product/air-jordan-12-retro/'],
+            ['Reign T-Shirt','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/2610071515314737_.webp','/product/reign-t-shirt/'],
+        ]
+    },
+    {
+        name: 'Gallery Opening',
+        image: 'https://yoraclothing.com/wp-content/uploads/2026/11/5.webp',
+        pins: [
+            ['Tatum 5 Orbit',50,28],
+            ['Hoodie Black',48,58],
+            ['Reign T-Shirt',45,86]
+        ],
+        items: [
+            ['Tatum 5 Orbit','$149.00','https://yoraclothing.com/wp-content/uploads/2026/11/Tatum-5-Orbit.webp','/product/tatum-5-orbit/'],
+            ['Hoodie Black','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/2610071101472773-2_11zon.webp','/product/hoodie-black/'],
+            ['Reign T-Shirt','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/2610071515314737_.webp','/product/reign-t-shirt/']
+        ]
+    },
+    {
+        name: 'Gallery Opening',
+        image: 'https://yoraclothing.com/wp-content/uploads/2026/12/3rd-model-look.webp',
+        pins: [
+            ['Sweatshirt Plus',50,28],
+            ['Tatum 5 Orbit',48,58],
+        ],
+        items: [
+            ['Sweatshirt Plus','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/2610071516592552_11zon.webp','/product/sweatshirt-plus/'],
+            ['Tatum 5 Orbit','$149.00','https://yoraclothing.com/wp-content/uploads/2026/11/Tatum-5-Orbit.webp','/product/tatum-5-orbit/'],
+
+        ]
+    },
+    {
+        name: 'Studio Day',
+        image: 'https://yoraclothing.com/wp-content/uploads/2026/12/6th-model.webp',
+        pins: [
+            ['Hoodie Black',50,28],
+            ['Air Jordan 12 Retro',48,58],
+        ],
+        items: [
+            ['Hoodie Black','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/2610071101472773-2_11zon.webp','/product/hoodie-black/'],
+            ['Air Jordan 12 Retro','$149.00','https://yoraclothing.com/wp-content/uploads/2026/11/Air-Jordan-12-Retro.webp','/product/air-jordan-12-retro/'],
+
+        ]
+    },
+    {
+        name: ' Day',
+        image: 'https://yoraclothing.com/wp-content/uploads/2026/12/5TH-MODEL-LOOK.webp',
+        pins: [
+            ['Sweatshirt',50,28],
+            ['Tatum 5 Orbit',48,58],
+        ],
+        items: [
+            ['Sweatshirt','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/Untitled-design-1_11zon-1.webp','/product/sweatshirt/'],
+            ['Tatum 5 Orbit','$149.00','https://yoraclothing.com/wp-content/uploads/2026/11/Tatum-5-Orbit.webp','/product/tatum-5-orbit/'],
+     
+        ]
+    },
+    {
+        name: 'Studio Day',
+        image: 'https://yoraclothing.com/wp-content/uploads/2026/12/6th-model-look-1.webp',
+        pins: [
+            ['Hoodie',50,28],
+            ['Luka 5',48,58],
+        ],
+        items: [
+            ['Hoodie','$199.00','https://yoraclothing.com/wp-content/uploads/2026/11/2610071514403809_1.webp','/product/hoodie/'],
+            ['Luka 5','$149.00','https://yoraclothing.com/wp-content/uploads/2026/11/luka-5.webp','/product/luka-5/'],
+        ]
+    }
+];
+
+var idx=0,timer,dragging=false,dragStartX=0,ringPos=0,ringTarget=0,ringVel=0,ringRAF=0;
+function part(key){return root.querySelector('[data-tl-'+key+']')}
+var ambient=part('ambient'),stage=part('stage'),pins=part('pins'),list=part('list'),ticks=part('ticks'),count=part('count');
+var N=looks.length*2,step=Math.PI*2/N,cards=[],W,H,mobile;
+function buildRing(){
+  var fragment=document.createDocumentFragment();
+  for(var a=0;a<N;a++){
+    var el=document.createElement('div'), im=document.createElement('img');
+    el.className='tl-ambient-item';
+    im.alt=''; im.decoding='async';
+    el.appendChild(im);
+    el.appendChild(document.createElement('span')).className='tl-shadow';
+    cards.push(el);
+    fragment.appendChild(el);
+  }
+  ambient.replaceChildren(fragment);
+}
+function loadImage(a){
+  var im=cards[a].firstChild;
+  if(!im.hasAttribute('src')) im.src=looks[a%looks.length].image;
+}
+function measure(){
+  if(!running) return;
+  W=stage.clientWidth; H=stage.clientHeight;
+  mobile=matchMedia('(max-width:749px)').matches;
+  stage.style.setProperty('--tl-model-h',Math.max(200,Math.round((H-52)/1.08))+'px');
+  renderAmbient();
+}
+function renderAmbient(){
+  if(!W || !H) return;
+  var cx=W*.5,R=W*(mobile?.72:.62),P=W*(mobile?1.9:1.65),floor=H-34,horizon=H*.36;
+  cards.forEach(function(el,a){var phi=((a-ringPos)*step)%(Math.PI*2);if(phi>Math.PI)phi-=Math.PI*2;if(phi<-Math.PI)phi+=Math.PI*2;if(Math.abs(phi)>2.18){if(!el.hidden) el.hidden=true;return} if(el.hidden) el.hidden=false;var z=R*(1-Math.cos(phi)),sl=Math.abs(phi)/step,p=(P/(P+z))*(1+(.08)*Math.max(0,Math.min(1,1-sl))),x=cx+R*Math.sin(phi)*(P/(P+z)),feet=horizon+(floor-horizon)*(P/(P+z)),blur=sl<=1?1.8*sl:Math.min(1.8+(sl-1)*2,6.5),o=Math.max(0,Math.min(1,(Math.cos(phi)+.55)/.3));if(sl<.02)o=1;var st=el.style;st.transform='translate3d('+x.toFixed(2)+'px,'+(-(H-feet)).toFixed(2)+'px,0) translateX(-50%) scale('+p.toFixed(4)+')';st.opacity=o.toFixed(3);st.zIndex=Math.round(p*1000);st.visibility=o<.01?'hidden':'visible';st.filter=blur>.05?'blur('+blur.toFixed(1)+'px)':'none';if(sl<2.2) loadImage(a);
+  });
+}
+function renderPins(){pins.innerHTML='';looks[idx].pins.forEach(function(p,n){var b=document.createElement('button');b.className='tl-pin';b.type='button';b.style.left=p[1]+'%';b.style.top=p[2]+'%';b.dataset.tip=p[0];b.setAttribute('aria-label',(n+1)+': '+p[0]);b.innerHTML='<span class="tl-pin-dot">'+(n+1)+'</span>';b.onclick=function(){renderListHot(n)};pins.appendChild(b)});stage.classList.add('is-ready')}
+function renderList(){list.innerHTML='';looks[idx].items.forEach(function(it,n){var li=document.createElement('li');li.className='tl-item';li.innerHTML='<a class="tl-media" href="'+base+it[3]+'"><img src="'+it[2]+'" alt="'+it[0]+'" loading="lazy" decoding="async"><span class="tl-num">'+(n+1)+'</span></a><div class="tl-info"><span class="tl-label">Nikey</span><a class="tl-name" href="'+base+it[3]+'">'+it[0]+'</a><span class="tl-price">'+it[1]+'</span></div><button class="tl-add" type="button" aria-label="Add '+it[0]+' to bag">＋</button>';var add=li.querySelector('.tl-add');add.onclick=function(){add.classList.add('is-added');add.textContent='✓';setTimeout(function(){add.classList.remove('is-added');add.textContent='＋'},1800)};list.appendChild(li)});count.textContent=looks[idx].items.length+' pieces'}
+function renderTicks(){ticks.innerHTML='';looks.forEach(function(l,n){var b=document.createElement('button');b.type='button';b.className='tl-tick'+(n===idx?' is-on':'');b.setAttribute('aria-current',n===idx?'true':'false');b.setAttribute('aria-label','Look '+(n+1)+': '+l.name);b.innerHTML='<span class="tl-tick-bar"></span><span class="tl-tick-label">0'+(n+1)+'<span class="tl-tick-name">&nbsp;&nbsp;'+l.name+'</span></span>';b.onclick=function(){go(n)};ticks.appendChild(b)})}
+function renderListHot(n){var all=list.querySelectorAll('.tl-item'),pp=pins.querySelectorAll('.tl-pin');all.forEach(function(x,i){x.style.outline=i===n?'1px solid #0e0e0e':'none'});pp.forEach(function(x,i){x.classList.toggle('is-hot',i===n)})}
+
+function schedule(){
+  clearTimeout(timer);
+  if(running && !dragging) timer=setTimeout(function(){go(idx+1)},5000);
+}
+var last;
+function animate(){
+  if(ringRAF || !running) return;
+  last=performance.now();
+  ringRAF=requestAnimationFrame(ringStep);
+}
+function ringStep(now){
+  ringRAF=0;
+  if(!running) return;
+  if(!root.isConnected){visible=false;sync();return}
+  var dt=Math.min(.05,Math.max(0,(now-last)/1000));
+  last=now;
+  var delta=ringPos-ringTarget, v=ringVel+9.75*delta, decay=Math.exp(-9.75*dt);
+  ringPos=ringTarget+(delta+v*dt)*decay;
+  ringVel=(ringVel-9.75*v*dt)*decay;
+  if(Math.abs(ringPos-ringTarget)<.001 && Math.abs(ringVel)<.01){
+    ringPos=ringTarget; ringVel=0;
+  }else ringRAF=requestAnimationFrame(ringStep);
+  renderAmbient();
+}
+function go(n){
+  if(!running) return;
+  var next=(n+looks.length)%looks.length,d=next-idx;
+  if(d>looks.length/2)d-=looks.length;
+  if(d<-looks.length/2)d+=looks.length;
+  if(d){
+    idx=next; ringTarget+=d;
+    loadImage((ringTarget%N+N)%N);
+    renderPins(); renderList();
+    Array.from(ticks.children).forEach(function(b,i){
+      b.classList.toggle('is-on',i===idx);
+      b.setAttribute('aria-current',String(i===idx));
+    });
+    animate();
+  }
+  schedule();
+}
+stage.addEventListener('pointerdown',function(e){if(!running || e.target.closest('button'))return;dragging=true;dragStartX=e.clientX;stage.classList.add('is-dragging');clearTimeout(timer);try{stage.setPointerCapture(e.pointerId)}catch(err){}});
+stage.addEventListener('pointerup',function(e){if(!dragging)return;var dx=e.clientX-dragStartX;dragging=false;stage.classList.remove('is-dragging');if(Math.abs(dx)>38)go(idx+(dx<0?1:-1));else schedule()});
+stage.addEventListener('pointercancel',function(){dragging=false;stage.classList.remove('is-dragging');schedule()});
+root.querySelector('[data-tl-prev]').onclick=function(){go(idx-1)};root.querySelector('[data-tl-next]').onclick=function(){go(idx+1)};stage.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(idx-1);if(e.key==='ArrowRight')go(idx+1)});
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',observe,{once:true});
+else observe();
+});
+})();
+</script>
